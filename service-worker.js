@@ -1,4 +1,4 @@
-const CACHE_NAME = "sifirpop-v2";
+const CACHE_NAME = "sifirpop-v3";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -7,6 +7,23 @@ const APP_FILES = [
   "./manifest.webmanifest",
   "./sifirpop-banner.png",
   "./sifirpop-background.jpeg",
+  "./assets/student-score.png",
+  "./assets/level-lives.png",
+  "./assets/start-panel.png",
+  "./assets/game-panels.png",
+  "./assets/start-button.png",
+  "./assets/mula.png",
+  "./assets/2.png",
+  "./assets/3.png",
+  "./assets/4.png",
+  "./assets/5.png",
+  "./assets/6.png",
+  "./assets/7.png",
+  "./assets/8.png",
+  "./assets/9.png",
+  "./assets/10.png",
+  "./assets/11.png",
+  "./assets/12.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
 ];

@@ -21,17 +21,22 @@
           <p>Jawab 50 soalan tanpa ulang. Satu betul, satu markah.</p>
         </div>
 
-        <form id="student-form" class="student-form">
-          <label>
-            Nama murid
-            <input id="student-name" name="studentName" type="text" autocomplete="name" required />
-          </label>
-          <label>
-            Nama kelas
-            <input id="class-name" name="className" type="text" required />
-          </label>
-          <button type="submit" class="primary-button">Masuk</button>
-        </form>
+        <div class="start-art">
+          <img src="assets/start-panel.png" alt="" class="start-panel-art" />
+          <form id="student-form" class="student-form">
+            <label>
+              <span><span aria-hidden="true">🐱</span> Nama murid</span>
+              <input id="student-name" name="studentName" type="text" autocomplete="name" placeholder="Masukkan nama murid..." required />
+            </label>
+            <label>
+              <span><span aria-hidden="true">📝</span> Nama kelas</span>
+              <input id="class-name" name="className" type="text" placeholder="Masukkan nama kelas..." required />
+            </label>
+          </form>
+        </div>
+        <button type="submit" form="student-form" class="start-button" aria-label="Mula kuiz">
+          <img src="assets/start-button.png" alt="Mula" />
+        </button>
 
         <p class="setup-note">
           Data akan dihantar ke Google Sheet selepas permainan tamat jika URL Apps Script telah diisi.
@@ -39,45 +44,30 @@
       </section>
 
       <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
-        <header class="game-header">
-          <div class="student-info">
-            <span class="avatar" aria-hidden="true">🐱</span>
-            <div class="student-copy">
-              <span class="label">Nama:</span>
-              <strong id="display-name">-</strong>
-              <span class="class-line"><span class="label">Kelas:</span> <strong id="display-class">-</strong></span>
-            </div>
+        <div class="game-top">
+          <img src="assets/student-score.png" alt="" class="student-score-art" />
+          <div class="student-score-overlay">
+            <div class="student-avatar" aria-hidden="true">🐱</div>
+            <div class="student-copy"><span class="label">Nama</span><strong id="display-name">-</strong><span class="class-line"><span class="label">Kelas:</span> <strong id="display-class">-</strong></span></div>
+            <div class="score-copy"><span class="label">Markah</span><strong><span id="score">0</span>/50</strong></div>
           </div>
-          <div class="score-box">
-            <span class="score-star" aria-hidden="true">★</span>
-            <div>
-            <span class="label">Markah</span>
-            <strong><span id="score">0</span>/50</strong>
-            </div>
-          </div>
-        </header>
-
-        <div class="level-strip">
-          <span class="strip-item level-item"><span aria-hidden="true">★</span><span id="level-label">Level 1</span></span>
-          <span class="strip-item progress-item"><span aria-hidden="true">📝</span><span id="progress-label">Soalan 1/50</span></span>
-          <span class="lives" aria-label="Baki nyawa">
-            <span aria-hidden="true">✖</span>
+          <img src="assets/level-lives.png" alt="" class="level-lives-art" />
+          <div class="level-overlay">
+            <span id="level-label">LVL 1</span><span id="progress-label">Q 1/50</span>
             <span id="heart-display" class="heart-display" aria-live="polite" aria-label="3 hati">♥ ♥ ♥</span>
-          </span>
-        </div>
-
-        <div class="question-panel">
-          <div class="question-ribbon" aria-hidden="true"></div>
-          <p class="time-label"><span aria-hidden="true">⏱</span> <span id="time-label">10s</span></p>
-          <div class="timer-wrap" aria-label="Masa menjawab">
-            <div id="timer-bar" class="timer-bar"></div>
           </div>
-          <h2 id="question-text">2 x 2 = ?</h2>
-          <div id="answer-display" class="answer-display" aria-label="Jawapan semasa">0</div>
-          <p id="feedback" class="feedback">Tekan nombor dan hantar jawapan.</p>
         </div>
 
-        <div class="keypad" aria-label="Pad nombor jawapan">
+        <div class="game-art">
+          <img src="assets/game-panels.png" alt="" class="game-panels-art" />
+          <section class="question-panel">
+            <p class="time-label"><span aria-hidden="true">⏱</span> <span id="time-label">10s</span></p>
+            <div class="timer-wrap" aria-label="Masa menjawab"><div id="timer-bar" class="timer-bar"></div></div>
+            <h2 id="question-text">2 x 2 = ?</h2>
+            <div id="answer-display" class="answer-display" aria-label="Jawapan semasa">0</div>
+            <p id="feedback" class="feedback">Tekan nombor dan hantar jawapan.</p>
+          </section>
+          <div class="keypad" aria-label="Pad nombor jawapan">
           <button type="button" data-key="1">1</button>
           <button type="button" data-key="2">2</button>
           <button type="button" data-key="3">3</button>
@@ -90,6 +80,7 @@
           <button type="button" data-action="clear">C</button>
           <button type="button" data-key="0">0</button>
           <button type="button" data-action="enter" class="enter-key">Enter</button>
+          </div>
         </div>
       </section>
 
