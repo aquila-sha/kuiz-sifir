@@ -56,6 +56,16 @@ input {
   box-shadow: 10px 10px 0 rgba(36, 48, 68, 0.14);
 }
 
+.start-screen {
+  max-width: 760px;
+  padding: 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
 .game-banner {
   display: block;
   width: calc(100% + 72px);
@@ -66,9 +76,21 @@ input {
   border-bottom: 3px solid var(--line);
 }
 
+.start-screen .game-banner {
+  width: 100%;
+  max-height: 270px;
+  margin: 0 auto 14px;
+  border: 0;
+  border-radius: 18px;
+  object-fit: cover;
+}
+
 .title-block {
   text-align: center;
 }
+
+.start-screen .title-block { margin: 0 0 10px; }
+.start-screen .title-block p:last-child { margin: 6px 0; }
 
 .eyebrow,
 .label {
@@ -96,14 +118,15 @@ h1 {
   margin-top: 26px;
 }
 
-.start-art { position: relative; width: min(100%, 560px); margin: 20px auto 8px; }
+.start-art { position: relative; width: min(100%, 420px); margin: 12px auto 4px; }
 .start-panel-art { display: block; width: 100%; height: auto; }
-.start-art .student-form { position: absolute; inset: 17% 8% 12%; display: flex; flex-direction: column; justify-content: center; gap: 14px; margin: 0; }
+.start-art .student-form { position: absolute; inset: 12% 8% 12%; display: flex; flex-direction: column; justify-content: center; gap: 12px; margin: 0; }
 .start-art .student-form label { gap: 6px; color: #203b58; font-size: clamp(.85rem, 2vw, 1.05rem); }
 .start-art .student-form label > span { display: flex; align-items: center; gap: 8px; }
 .start-art .student-form input { padding: 10px 13px; border: 2px solid #94b5df; border-radius: 10px; font-weight: 500; }
-.start-button { display: block; width: min(190px, 55%); margin: 12px auto 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.start-button { display: block; width: min(190px, 55%); height: 64px; margin: 4px auto 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .start-button img { display: block; width: 100%; height: auto; }
+.start-screen .setup-note { max-width: 420px; margin: 8px auto 0; font-size: .85rem; }
 
 .student-form label {
   display: grid;
@@ -150,34 +173,33 @@ h1 {
   margin: 0 auto;
 }
 
-.game-top { position: relative; display: grid; justify-items: center; gap: 8px; }
-.student-score-art { display: block; width: min(100%, 440px); height: auto; }
-.student-score-overlay { position: absolute; display: grid; grid-template-columns: 76px minmax(110px, 1fr) auto; align-items: center; gap: 10px; width: min(390px, 78%); margin-top: 14px; }
+.game-top { display: grid; justify-items: center; gap: 12px; width: 100%; }
+.student-score-card { display:grid; grid-template-columns:70px minmax(0,1fr) auto; align-items:center; gap:14px; width:min(100%,520px); min-height:112px; padding:14px 22px; border:2px solid #d3bddb; border-radius:24px; background:#fff8df; box-shadow:0 5px 0 rgba(123,101,145,.14); }
 .student-avatar { display:grid; place-items:center; width:62px; height:62px; border:2px solid #d483fa; border-radius:50%; background:#fff; font-size:2.4rem; }
 .student-copy { display:grid; min-width:0; line-height:1.08; }
 .student-copy .label,.score-copy .label { font-size:.75rem; }
 .student-copy > strong { font-size:clamp(.95rem, 3vw, 1.25rem); }
 .student-copy .class-line { font-size:.8rem; }
 .student-copy .class-line strong { font-size:.9rem; }
-.score-copy { display:grid; justify-items:center; padding-left:14px; }
+.score-copy { display:grid; justify-items:center; padding-left:14px; border-left:2px solid #eed5ab; }
 .score-copy > strong { font-size:clamp(1.5rem, 5vw, 2.3rem); line-height:1; }
-.level-lives-art { display:block; width:min(100%, 390px); height:auto; }
-.level-overlay { position:absolute; display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; width:min(340px, 70%); margin-top:calc(min(100vw, 390px) * .105); text-align:center; font-size:clamp(.8rem, 3vw, 1.15rem); font-weight:900; }
-.level-overlay > span:first-child { color:#542960; }
-.level-overlay > span:nth-child(2) { color:#153d49; }
-.level-overlay .heart-display { color:#e83e46; font-size:clamp(.8rem, 3.5vw, 1.3rem); letter-spacing:.02em; }
-.game-art { position:relative; width:min(100%, 520px); margin:0 auto; }
-.game-panels-art { display:block; width:100%; height:auto; }
-.game-art .question-panel { position:absolute; top:4%; left:11%; width:78%; height:43%; min-height:0; padding:7% 5% 3%; overflow:visible; border:0; border-radius:0; outline:0; background:transparent; box-shadow:none; }
-.game-art .time-label { margin:0 0 8px; font-size:1rem; }
-.game-art .timer-wrap { height:14px; }
-.game-art #question-text { margin:18px 0 14px; font-size:clamp(2.2rem, 8vw, 4rem); }
-.game-art .answer-display { width:min(260px, 85%); min-height:55px; padding:5px; font-size:2rem; }
-.game-art .feedback { margin:6px 0 0; font-size:.9rem; }
-.game-art .keypad { position:absolute; left:11%; top:53%; width:78%; height:40%; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(4,1fr); gap:clamp(5px, 1.5vw, 12px); }
-.game-art .keypad button { min-height:0; height:100%; border:2px solid #d6b68e; border-radius:14px; background:rgba(255,253,241,.94); box-shadow:0 3px 0 #c9aa83; font-size:clamp(1.1rem, 4vw, 1.8rem); }
-.game-art .keypad .enter-key { background:rgba(87,205,229,.96)!important; }
-.game-art .keypad button[data-action="clear"] { background:rgba(246,126,144,.96); }
+.game-top .level-strip { display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:center; gap:8px; width:min(100%,460px); padding:8px; border:2px solid #e0c9e9; border-radius:999px; background:#fffaf0; box-shadow:0 4px 0 rgba(123,101,145,.12); text-align:center; font-weight:900; }
+.game-top .level-strip > span { display:grid; place-items:center; min-height:44px; padding:6px; border-radius:999px; }
+.game-top .level-strip > span:first-child { background:#e6b0ef; }
+.game-top .level-strip > span:nth-child(2) { background:#88dce0; }
+.game-top .level-strip > span:last-child { background:#87dc52; }
+.game-top .level-strip .heart-display { color:#e83e46; font-size:1.15rem; letter-spacing:.02em; }
+.game-art { display:grid; gap:14px; width:min(100%,520px); margin:0 auto; }
+.game-art .question-panel { position:relative; width:100%; min-height:320px; padding:24px clamp(18px,5vw,40px); border:2px solid #e5bd64; border-radius:28px; background:rgba(255,250,235,.97); box-shadow:0 6px 0 rgba(194,153,75,.18); outline:0; }
+.game-art .time-label { margin:0 0 10px; font-size:1rem; }
+.game-art .timer-wrap { height:16px; }
+.game-art #question-text { margin:26px 0 20px; font-size:clamp(2.5rem, 9vw, 4.5rem); }
+.game-art .answer-display { width:min(280px, 85%); min-height:64px; padding:8px; font-size:2rem; }
+.game-art .feedback { margin:10px 0 0; font-size:.95rem; }
+.game-art .keypad { position:static; display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(4,66px); gap:10px; padding:14px; border:2px solid #e2cda9; border-radius:24px; background:rgba(255,250,235,.97); box-shadow:0 5px 0 rgba(194,153,75,.17); }
+.game-art .keypad button { min-height:0; height:auto; border:2px solid #d6b68e; border-radius:14px; background:#fffdf1; box-shadow:0 3px 0 #c9aa83; font-size:clamp(1.1rem, 4vw, 1.8rem); }
+.game-art .keypad .enter-key { background:#57cde5!important; }
+.game-art .keypad button[data-action="clear"] { background:#f67e90; }
 
 .game-header,
 .level-strip,
@@ -447,10 +469,12 @@ h1 {
     margin: -20px -20px 20px;
   }
 
-  .student-score-overlay { grid-template-columns:54px minmax(90px,1fr) auto; width:82%; margin-top:3.5%; }
+  .student-score-card { grid-template-columns:52px minmax(0,1fr) auto; gap:9px; min-height:88px; padding:10px 12px; }
   .student-avatar { width:48px; height:48px; font-size:1.8rem; }
   .score-copy { padding-left:8px; }
-  .level-overlay { margin-top:10.5vw; width:72%; }
-  .game-art .question-panel { top:4%; }
+  .game-top .level-strip { gap:5px; padding:6px; font-size:.9rem; }
+  .game-top .level-strip > span { min-height:40px; }
+  .game-art .question-panel { min-height:280px; }
+  .game-art .keypad { grid-template-rows:repeat(4,58px); gap:7px; padding:10px; }
   .game-art .keypad button { border-radius:10px; }
 }
