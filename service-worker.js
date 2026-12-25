@@ -1,4 +1,4 @@
-const CACHE_NAME = "sifirpop-v3";
+const CACHE_NAME = "sifirpop-v4";
 const APP_FILES = [
   "./",
   "./index.html",
