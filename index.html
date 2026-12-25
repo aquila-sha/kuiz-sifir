@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SifirPop!</title>
+    <meta name="theme-color" content="#fff4ce" />
+    <meta name="description" content="Kuiz sifir 2 hingga 12 untuk murid." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="start-screen" class="screen start-screen">
+        <div class="login-art">
+          <img src="assets/login.png" alt="" class="login-art-image" />
+          <div class="game-rules">
+            <h2>Peraturan Permainan</h2>
+            <p>50 soalan sifir 2 hingga 12. </p>
+	    <p>Setiap level ada 10 soalan.</p>
+            <p>Masa menjawab semakin singkat ikut level.</p>
+            <p>Jawapan betul dapat 1 markah.</p>
+	    <p>Salah 3 kali, permainan tamat.</p>
+          </div>
+          <form id="student-form" class="student-form">
+<br>
+            <label>
+              <span><span aria-hidden="true">🐱</span> Nama murid</span>
+              <input id="student-name" name="studentName" type="text" autocomplete="name" placeholder="Masukkan nama murid..." required />
+            </label>
+            <label>
+              <span><span aria-hidden="true">📝</span> Nama kelas</span>
+              <input id="class-name" name="className" type="text" placeholder="Masukkan nama kelas..." required />
+            </label>
+          </form>
+          <button type="submit" form="student-form" class="start-button" aria-label="Mula kuiz">
+            <img src="assets/start-button-new.png" alt="Mula" />
+            <span>Mula</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
+        <div class="game-top">
+          <img src="assets/level and lives.png" alt="" class="level-art" />
+          <div class="student-score-card">
+            <div id="student-avatar" class="student-avatar" aria-hidden="true">🐱</div>
+            <div class="student-copy"><span class="label">Nama</span><strong id="display-name">-</strong><span class="class-line"><span class="label">Kelas:</span> <strong id="display-class">-</strong></span></div>
+            <div class="score-copy"><span class="label">Markah</span><strong><span id="score">0</span>/50</strong></div>
+          </div>
+          <div class="level-strip">
+            <span id="level-label">LVL 1</span><span id="progress-label">Q 1/50</span>
+            <span id="heart-display" class="heart-display" aria-live="polite" aria-label="3 hati">♥ ♥ ♥</span>
+          </div>
+        </div>
+
+        <div class="game-art">
+          <img src="assets/paparan permainan.png" alt="" class="game-panels-art" />
+          <section class="question-panel">
+            <p class="time-label"><span aria-hidden="true">⏱</span> <span id="time-label">10s</span></p>
+            <div class="timer-wrap" aria-label="Masa menjawab"><div id="timer-bar" class="timer-bar"></div></div>
+            <h2 id="question-text">2 x 2 = ?</h2>
+            <div id="answer-display" class="answer-display" aria-label="Jawapan semasa">0</div>
+            <p id="feedback" class="feedback">Tekan nombor dan hantar jawapan.</p>
+          </section>
+          <div class="keypad" aria-label="Pad nombor jawapan">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-action="clear">C</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-action="enter" class="enter-key">Enter</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result-screen hidden">
+        <img src="assets/game over.png" alt="" class="result-art-image" />
+        <div class="result-card">
+          <p class="eyebrow">Keputusan</p>
+          <h2 id="result-title">Tahniah!</h2>
+          <p id="result-detail"></p>
+          <p id="save-status" class="save-status"></p>
+          <button type="button" id="restart-button" class="restart-button">
+            <img src="assets/start-button-new.png" alt="" />
+            <span>Semula</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js"));
+      }
+    </script>
+  </body>
+</html>
