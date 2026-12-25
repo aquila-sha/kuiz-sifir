@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kuiz Sifir Ceria</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="start-screen" class="screen start-screen">
+        <div class="hero-art" aria-hidden="true">
+          <span class="stationery pencil"></span>
+          <span class="stationery ruler"></span>
+          <span class="stationery eraser"></span>
+          <span class="stationery clip"></span>
+        </div>
+
+        <div class="title-block">
+          <p class="eyebrow">Sifir 2 hingga 12</p>
+          <h1>Kuiz Sifir Ceria</h1>
+          <p>Jawab 50 soalan tanpa ulang. Satu betul, satu markah.</p>
+        </div>
+
+        <form id="student-form" class="student-form">
+          <label>
+            Nama murid
+            <input id="student-name" name="studentName" type="text" autocomplete="name" required />
+          </label>
+          <label>
+            Nama kelas
+            <input id="class-name" name="className" type="text" required />
+          </label>
+          <button type="submit" class="primary-button">Masuk</button>
+        </form>
+
+        <p class="setup-note">
+          Data akan dihantar ke Google Sheet selepas permainan tamat jika URL Apps Script telah diisi.
+        </p>
+      </section>
+
+      <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
+        <header class="game-header">
+          <div>
+            <span class="label">Nama</span>
+            <strong id="display-name">-</strong>
+          </div>
+          <div>
+            <span class="label">Kelas</span>
+            <strong id="display-class">-</strong>
+          </div>
+          <div>
+            <span class="label">Markah</span>
+            <strong><span id="score">0</span>/50</strong>
+          </div>
+        </header>
+
+        <div class="level-strip">
+          <span id="level-label">Level 1</span>
+          <span id="progress-label">Soalan 1/50</span>
+          <span>Salah: <strong id="wrong-count">0</strong>/10</span>
+        </div>
+
+        <div class="question-panel">
+          <div class="timer-wrap" aria-label="Masa menjawab">
+            <div id="timer-bar" class="timer-bar"></div>
+          </div>
+          <p id="time-label" class="time-label">10s</p>
+          <h2 id="question-text">2 x 2 = ?</h2>
+          <div id="answer-display" class="answer-display" aria-label="Jawapan semasa">0</div>
+          <p id="feedback" class="feedback">Tekan nombor dan hantar jawapan.</p>
+        </div>
+
+        <div class="keypad" aria-label="Pad nombor jawapan">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" data-action="clear">C</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-action="enter" class="enter-key">Enter</button>
+        </div>
+      </section>
+
+      <section id="result-screen" class="screen result-screen hidden">
+        <div class="result-card">
+          <p class="eyebrow">Keputusan</p>
+          <h2 id="result-title">Tahniah!</h2>
+          <p id="result-detail"></p>
+          <p id="save-status" class="save-status"></p>
+          <button type="button" id="restart-button" class="primary-button">Main semula</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
