@@ -78,11 +78,13 @@ input {
 
 .start-screen .game-banner {
   width: 100%;
-  max-height: 270px;
+  height: auto;
+  max-height: none;
   margin: 0 auto 14px;
   border: 0;
   border-radius: 18px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .title-block {
@@ -465,8 +467,10 @@ h1 {
 
   .game-banner {
     width: calc(100% + 40px);
-    max-height: 200px;
-    margin: -20px -20px 20px;
+    height: auto;
+    max-height: none;
+    margin: 0 auto 14px;
+    object-fit: contain;
   }
 
   .student-score-card { grid-template-columns:52px minmax(0,1fr) auto; gap:9px; min-height:88px; padding:10px 12px; }
