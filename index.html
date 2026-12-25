@@ -13,7 +13,6 @@
 
         <div class="title-block">
           <p class="eyebrow">Sifir 2 hingga 12</p>
-          <h1>SifirPop!</h1>
           <p>Jawab 50 soalan tanpa ulang. Satu betul, satu markah.</p>
         </div>
 
@@ -36,31 +35,38 @@
 
       <section id="game-screen" class="screen game-screen hidden" aria-live="polite">
         <header class="game-header">
-          <div>
-            <span class="label">Nama</span>
-            <strong id="display-name">-</strong>
+          <div class="student-info">
+            <span class="avatar" aria-hidden="true">🐱</span>
+            <div class="student-copy">
+              <span class="label">Nama:</span>
+              <strong id="display-name">-</strong>
+              <span class="class-line"><span class="label">Kelas:</span> <strong id="display-class">-</strong></span>
+            </div>
           </div>
-          <div>
-            <span class="label">Kelas</span>
-            <strong id="display-class">-</strong>
-          </div>
-          <div>
+          <div class="score-box">
+            <span class="score-star" aria-hidden="true">★</span>
+            <div>
             <span class="label">Markah</span>
             <strong><span id="score">0</span>/50</strong>
+            </div>
           </div>
         </header>
 
         <div class="level-strip">
-          <span id="level-label">Level 1</span>
-          <span id="progress-label">Soalan 1/50</span>
-          <span>Salah: <strong id="wrong-count">0</strong>/10</span>
+          <span class="strip-item level-item"><span aria-hidden="true">★</span><span id="level-label">Level 1</span></span>
+          <span class="strip-item progress-item"><span aria-hidden="true">📝</span><span id="progress-label">Soalan 1/50</span></span>
+          <span class="lives" aria-label="Baki nyawa">
+            <span aria-hidden="true">✖</span>
+            <span id="heart-display" class="heart-display" aria-live="polite" aria-label="3 hati">♥ ♥ ♥</span>
+          </span>
         </div>
 
         <div class="question-panel">
+          <div class="question-ribbon" aria-hidden="true"></div>
+          <p class="time-label"><span aria-hidden="true">⏱</span> <span id="time-label">10s</span></p>
           <div class="timer-wrap" aria-label="Masa menjawab">
             <div id="timer-bar" class="timer-bar"></div>
           </div>
-          <p id="time-label" class="time-label">10s</p>
           <h2 id="question-text">2 x 2 = ?</h2>
           <div id="answer-display" class="answer-display" aria-label="Jawapan semasa">0</div>
           <p id="feedback" class="feedback">Tekan nombor dan hantar jawapan.</p>
