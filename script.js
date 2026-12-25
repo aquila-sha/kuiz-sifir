@@ -2,7 +2,7 @@ const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxEU7p
 
 const levelDurations = [10, 7, 5, 3, 2];
 const maxQuestions = 50;
-const maxWrong = 10;
+const maxWrong = 3;
 
 const screens = {
   start: document.getElementById("start-screen"),
@@ -19,7 +19,7 @@ const elements = {
   score: document.getElementById("score"),
   levelLabel: document.getElementById("level-label"),
   progressLabel: document.getElementById("progress-label"),
-  wrongCount: document.getElementById("wrong-count"),
+  heartDisplay: document.getElementById("heart-display"),
   timerBar: document.getElementById("timer-bar"),
   timeLabel: document.getElementById("time-label"),
   questionText: document.getElementById("question-text"),
@@ -122,7 +122,7 @@ function renderQuestion() {
   elements.levelLabel.textContent = `Level ${level}`;
   elements.progressLabel.textContent = `Soalan ${state.currentIndex + 1}/50`;
   elements.score.textContent = state.score;
-  elements.wrongCount.textContent = state.wrong;
+  updateHearts();
   elements.questionText.textContent = question.text;
   elements.answerDisplay.textContent = "0";
   elements.feedback.textContent = "Tekan nombor dan hantar jawapan.";
@@ -187,15 +187,21 @@ function submitAnswer(isTimeout = false) {
   }
 
   elements.score.textContent = state.score;
-  elements.wrongCount.textContent = state.wrong;
+  updateHearts();
 
   if (state.wrong >= maxWrong) {
-    window.setTimeout(() => finishGame("tooManyWrong"), 750);
+    window.setTimeout(() => finishGame("threeHeartsLost"), 750);
     return;
   }
 
   state.currentIndex += 1;
   window.setTimeout(renderQuestion, 750);
+}
+
+function updateHearts() {
+  const remaining = Math.max(0, maxWrong - state.wrong);
+  elements.heartDisplay.textContent = `${"♥ ".repeat(remaining)}${"♡ ".repeat(maxWrong - remaining)}`.trim();
+  elements.heartDisplay.setAttribute("aria-label", `${remaining} daripada 3 hati`);
 }
 
 function clearQuestionTimers() {
@@ -213,7 +219,7 @@ function finishGame(reason) {
   const answered = Math.min(state.currentIndex + (reason === "complete" ? 0 : 1), maxQuestions);
   const durationSeconds = Math.round((state.endedAt.getTime() - state.startedAt.getTime()) / 1000);
 
-  elements.resultTitle.textContent = reason === "tooManyWrong" ? "Permainan tamat" : "Tahniah!";
+  elements.resultTitle.textContent = reason === "threeHeartsLost" ? "Permainan tamat" : "Tahniah!";
   elements.resultDetail.textContent = `${state.studentName} (${state.className}) mendapat ${state.score} markah. Soalan dijawab: ${answered}/50. Tempoh masa: ${formatDuration(durationSeconds)}.`;
   elements.saveStatus.textContent = "Sedang simpan keputusan...";
   showScreen("result");
@@ -228,7 +234,7 @@ function finishGame(reason) {
     jumlahSoalan: maxQuestions,
     soalanDijawab: answered,
     jumlahSalah: state.wrong,
-    status: reason === "tooManyWrong" ? "Tamat kerana 10 salah" : "Selesai",
+    status: reason === "threeHeartsLost" ? "Tamat kerana 3 salah" : "Selesai",
   });
 }
 

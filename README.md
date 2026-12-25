@@ -1,6 +1,15 @@
-# Kuiz Sifir Ceria
+# SifirPop!
 
 Game kuiz sifir web untuk sifir 2 hingga 12.
+
+## Pasang sebagai aplikasi telefon
+
+Game ini disediakan sebagai Progressive Web App (PWA). Untuk memasangnya, terbitkan seluruh kandungan folder ini ke GitHub Pages, termasuk `manifest.webmanifest`, `service-worker.js` dan folder `icons`.
+
+- **Android (Chrome):** buka pautan GitHub Pages, tekan menu tiga titik, kemudian pilih `Install app` atau `Add to Home screen`.
+- **iPhone/iPad (Safari):** buka pautan GitHub Pages, tekan butang `Share`, pilih `Add to Home Screen`, kemudian tekan `Add`.
+
+Pemasangan memerlukan pautan GitHub Pages menggunakan HTTPS. Selepas laman dibuka sekali dengan internet, halaman game dan asetnya boleh dimuatkan semula tanpa internet. Penghantaran keputusan ke Google Sheet masih memerlukan internet.
 
 ## Cara guna
 
