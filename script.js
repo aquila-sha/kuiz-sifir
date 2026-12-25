@@ -36,6 +36,7 @@ let state = createFreshState();
 let timerId = null;
 let tickerId = null;
 let audioContext = null;
+let questionDeadline = null;
 
 function createFreshState() {
   return {
@@ -117,6 +118,7 @@ function renderQuestion() {
 
   state.answer = "";
   state.questionStartedAt = Date.now();
+  questionDeadline = state.questionStartedAt + duration * 1000;
   state.isAcceptingAnswer = true;
 
   elements.levelLabel.textContent = `Level ${level}`;
@@ -136,8 +138,9 @@ function renderQuestion() {
     elements.timerBar.style.transform = "scaleX(0)";
   });
 
+  updateTimeLabel(duration);
   tickerId = window.setInterval(() => updateTimeLabel(duration), 100);
-  timerId = window.setTimeout(() => submitAnswer(true), duration * 1000);
+  timerId = window.setTimeout(() => submitAnswer(true), Math.max(0, questionDeadline - Date.now()));
 }
 
 function getCurrentLevel() {
@@ -145,9 +148,11 @@ function getCurrentLevel() {
 }
 
 function updateTimeLabel(duration) {
-  const elapsed = (Date.now() - state.questionStartedAt) / 1000;
-  const remaining = Math.max(0, duration - elapsed);
+  if (!state.isAcceptingAnswer || !questionDeadline) return;
+
+  const remaining = Math.max(0, (questionDeadline - Date.now()) / 1000);
   elements.timeLabel.textContent = `${remaining.toFixed(1)}s`;
+  if (remaining === 0) submitAnswer(true);
 }
 
 function appendDigit(digit) {
@@ -209,6 +214,7 @@ function clearQuestionTimers() {
   if (tickerId) window.clearInterval(tickerId);
   timerId = null;
   tickerId = null;
+  questionDeadline = null;
 }
 
 function finishGame(reason) {
